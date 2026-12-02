@@ -1,0 +1,11 @@
+Layer,Tool / Service,Role in the Project
+
+Data Source,Open-Meteo API,"Free, no API key required. Provides live & historical Weather 
++ Air Quality (PM2.5, PM10, AQI) for any city (e.g., Surat, Mumbai, Delhi)."
+
+
+ETL & Logic,"Python (requests, pandas)","Extracts JSON from the API, cleans/transforms timestamps and missing values, and prepares structured rows."
+Cloud Database,Supabase (PostgreSQL) or Neon,Free-tier managed cloud PostgreSQL database to store your growing time-series data.
+Cloud Automation,GitHub Actions,"Runs your ETL Python script automatically in the cloud on a schedule (e.g., every 1–3 hours) via cron."
+Data Science,Scikit-learn / Prophet,Trains a time-series forecasting model on your stored cloud data to predict the next 24–48 hours of AQI & temperature.
+Visualization,Streamlit Cloud or Power BI,"Live public dashboard showing current readings, historical trends, and ML forecasts."
